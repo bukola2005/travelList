@@ -16,7 +16,7 @@ export default function App(){
       <Logo />
       <Form onAddItems={handleAddItems}/>
       <PackingList items={items} onDeleteItem={handleDeleteItem} onToggleItem={handleToggleItem} />
-      <Stats />
+      <Stats items={items} />
     </div>
   )
 }
@@ -73,10 +73,16 @@ function Item({item,onDeleteItem, onToggleItem}){
 );
 }
 
-function Stats(){
+function Stats({items}){
+  if(items.length === 0) return <p className="stats"> <em>Start adding items to your packing list</em></p>
+  const numItems = items.length;
+  const numPacked = items.filter((item) => item.packed).length;
+  const percentage =Math.round((numPacked / numItems)*100);
   return <footer className="stats">
     <em>
-    you have x items on your list, and you already packed x (x%)
+      {percentage === 100 ? "you got everything! ready to go" :
+      `you have ${numItems} items on your list, and you already packed ${numPacked} (${percentage}%)`
+    }
   </em>
   </footer>
 }
